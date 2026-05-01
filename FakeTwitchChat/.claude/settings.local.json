@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.x.ai)",
+      "Read(//c/Users/jacov/source/repos/FakeTwitchChat//**)",
+      "Bash(npm --version)",
+      "Bash(npx @angular/cli@latest version)",
+      "Read(//c/Users/jacov/source/repos/FakeTwitchChat/**)",
+      "Bash(npx @angular/cli@latest new voice-client --routing=false --style=css --skip-tests --skip-git)",
+      "Bash(npx ng *)",
+      "WebSearch",
+      "WebFetch(domain:www.brucebarrera.com)"
+    ]
+  }
+}

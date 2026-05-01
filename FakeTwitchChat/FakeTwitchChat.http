@@ -1,0 +1,6 @@
+@FakeTwitchChat_HostAddress = http://localhost:5124
+
+GET {{FakeTwitchChat_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

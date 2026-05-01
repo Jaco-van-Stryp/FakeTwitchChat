@@ -1,0 +1,43 @@
+# ── Visual Studio ────────────────────────────────────────────────────────────
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.rsuser
+
+# ── .NET build output ────────────────────────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ── Secrets & environment-specific config ────────────────────────────────────
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Local.json
+**/secrets.json
+
+# ── Rider ────────────────────────────────────────────────────────────────────
+.idea/
+*.sln.iml
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Angular (voice-client has its own .gitignore, these are belt-and-braces) ─
+voice-client/node_modules/
+voice-client/dist/
+voice-client/.angular/cache/
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

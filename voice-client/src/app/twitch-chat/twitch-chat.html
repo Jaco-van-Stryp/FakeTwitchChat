@@ -1,0 +1,113 @@
+<div class="chat-root">
+
+  <!-- ── Header ── -->
+  <header class="chat-header">
+    <div class="header-left">
+      <span class="live-pill" [attr.data-status]="status()">
+        <span class="live-dot"></span>
+        {{ statusLabel() }}
+      </span>
+      <span class="channel-name">fakechat</span>
+    </div>
+    <div class="header-right">
+      @if (isGenerating()) {
+        <span class="generating-badge">generating…</span>
+      }
+
+      <!-- Chat TTS controls (hidden during auto streamer) -->
+      @if (!isAutoStreamer()) {
+        <button
+          class="tts-btn"
+          [class.active]="tts.enabled()"
+          (click)="tts.toggle()"
+          title="Toggle chat text-to-speech">
+          {{ tts.enabled() ? '🔊' : '🔇' }}
+        </button>
+        @if (tts.enabled()) {
+          <select
+            class="voice-select"
+            [value]="tts.voice()"
+            (change)="tts.voice.set($any($event.target).value)">
+            @for (v of ttsVoices; track v) {
+              <option [value]="v">{{ v }}</option>
+            }
+          </select>
+        }
+      }
+
+      <!-- AI Streamer voice -->
+      <select
+        class="voice-select streamer-voice"
+        [value]="streamerVoice()"
+        (change)="streamerVoice.set($any($event.target).value)"
+        [disabled]="isAutoStreamer()"
+        title="AI Streamer voice">
+        @for (v of ttsVoices; track v) {
+          <option [value]="v">{{ v }}</option>
+        }
+      </select>
+
+      <button
+        class="streamer-btn"
+        [class.active]="isAutoStreamer()"
+        (click)="toggleAutoStreamer()"
+        [disabled]="isLive()"
+        title="Toggle AI Streamer mode">
+        {{ isAutoStreamer() ? '■ AI' : '🤖 AI' }}
+      </button>
+
+      <button
+        class="go-live-btn"
+        [class.live]="isLive()"
+        (click)="toggleLive()"
+        [disabled]="isAutoStreamer()"
+        [attr.aria-label]="isLive() ? 'Stop' : 'Go Live'">
+        {{ isLive() ? '■ Stop' : '▶ Go Live' }}
+      </button>
+    </div>
+  </header>
+
+  <!-- ── AI Streamer speaking bar ── -->
+  @if (isAutoStreamer() && streamerLinePlain()) {
+    <div class="streamer-bar">
+      <span class="streamer-bar-label">AI</span>
+      <span class="streamer-bar-text">{{ streamerLinePlain() }}</span>
+    </div>
+  }
+
+  <!-- ── Error ── -->
+  @if (error()) {
+    <div class="error-bar">
+      <span>⚠ {{ error() }}</span>
+      <button (click)="error.set('')">✕</button>
+    </div>
+  }
+
+  <!-- ── Chat messages ── -->
+  <div class="chat-messages" #chatPanel>
+    @if (messages().length === 0) {
+      <div class="chat-empty">
+        <p>{{ isAutoStreamer() ? 'AI streamer starting…' : isLive() ? 'Listening… chat will appear when you speak.' : 'Press Go Live or 🤖 AI to start.' }}</p>
+      </div>
+    }
+
+    @for (msg of messages(); track msg.id) {
+      <div class="chat-line">
+        <span class="username" [style.color]="msg.color">{{ msg.username }}</span>
+        <span class="colon">:&nbsp;</span>
+        <span class="msg-text">{{ msg.message }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="chat-footer">
+    <div class="fake-input">
+      <span class="fake-placeholder">Send a message</span>
+    </div>
+    <button class="clear-btn" (click)="clearChat()" [disabled]="messages().length === 0">
+      Clear
+    </button>
+  </footer>
+
+</div>
